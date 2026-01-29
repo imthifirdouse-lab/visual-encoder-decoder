@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Tool | Encode & Decode</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Visual Tool</h1>
+            <p>Secure, client-side QR/Barcode utility.</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('generate')">Generator</button>
+            <button class="tab-btn" onclick="switchTab('scan')">Scanner</button>
+        </div>
+
+        <div id="generate-section" class="section">
+            <div class="controls">
+                <select id="codeType">
+                    <option value="qr">QR Code (URLs, Wi-Fi)</option>
+                    <option value="barcode">Barcode (Code 128)</option>
+                </select>
+                <input type="text" id="userInput" placeholder="Enter text or URL here..." autocomplete="off">
+                <button id="generateBtn">Generate</button>
+            </div>
+
+            <div class="output-area">
+                <div id="qrcode"></div>
+                <svg id="barcode"></svg>
+                <div id="placeholder-text">Output will appear here</div>
+            </div>
+
+            <button id="downloadBtn" class="secondary-btn" style="display:none;">Download Image</button>
+        </div>
+
+        <div id="scan-section" class="section hidden">
+            <div id="reader"></div>
+            <div class="scan-result" id="scanResult">
+                <strong>Detected:</strong> <span id="resultText">No data yet</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
